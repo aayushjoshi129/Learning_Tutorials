@@ -21,3 +21,4 @@ This repository contains SQL scripts for basic MySQL operations related to a `cu
 
 ## License
 This project is for educational purposes.
+
