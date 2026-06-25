@@ -1,0 +1,38 @@
+# Project configuration for Pharma_Project
+project:
+  name: Pharma_Project
+  owner: Commercial Data Architecture
+  default_snapshot_window_days: 365
+
+spark:
+  master: local[*]
+  app_name: PharmaDataETL
+
+paths:
+  staging_base: data/staging
+  aggregated_base: data/aggregated
+  integrated_base: data/integrated
+  logs: data/logs
+
+weights:
+  omnichannel:
+    calls: 0.4
+    email_opens: 0.2
+    event_attendance: 0.3
+    digital_clicks: 0.1
+
+business:
+  nbrx_definition: "first-ever or first within 12 months depending on brand setting"
+  attribution_windows:
+    short_days: 30
+    medium_days: 90
+    long_days: 180
+
+# DB connection placeholders (fill per environment)
+db:
+  dialect: hive
+  host: localhost
+  port: 10000
+  database: pharma_analytics
+  user: your_user
+  password: your_password

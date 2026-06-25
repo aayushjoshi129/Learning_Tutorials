@@ -1,0 +1,26 @@
+-- STG_VEEVA_CALLS
+-- Purpose: Raw Veeva CRM field call records (detailing, sample requests, outcomes)
+-- Source: Veeva CRM export
+-- Expected fields: source_id, call_id, hcp_id, rep_id, call_date, call_start_ts, call_end_ts, call_duration_minutes, call_type, products_discussed, call_outcome, territory_id, raw_payload
+-- Load notes: Deduplicate on source_id+call_id; preserve raw_payload.
+
+-- Sample staging table create (example):
+-- CREATE TABLE stg_veeva_calls (
+--   source_id STRING,
+--   call_id STRING,
+--   hcp_id STRING,
+--   rep_id STRING,
+--   call_date DATE,
+--   call_start_ts TIMESTAMP,
+--   call_end_ts TIMESTAMP,
+--   call_duration_minutes INT,
+--   call_type STRING,
+--   products_discussed ARRAY<STRING>,
+--   call_outcome STRING,
+--   territory_id STRING,
+--   raw_payload STRING,
+--   load_audit STRUCT<file_name:STRING, loaded_at:TIMESTAMP>
+-- );
+
+-- Sample dedupe query
+-- SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY source_id,call_id ORDER BY load_audit.loaded_at DESC) rn FROM stg_veeva_calls) WHERE rn = 1;

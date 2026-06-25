@@ -1,0 +1,23 @@
+-- STG_ADOBE_PORTALS
+-- Purpose: Raw ingestion of Adobe portal events (content views, downloads, form submits).
+-- Source: Adobe Analytics / Experience Cloud export
+-- Expected fields: source_event_id, hcp_id, hcp_email, event_type, page_url, campaign_id, timestamp, user_agent, ip_address, raw_payload
+-- Load notes: Keep raw_payload for lineage; parse timestamp to UTC.
+
+-- Sample staging table creation (platform-specific):
+-- CREATE TABLE stg_adobe_portals (
+--   source_event_id STRING,
+--   hcp_id STRING,
+--   hcp_email STRING,
+--   event_type STRING,
+--   page_url STRING,
+--   campaign_id STRING,
+--   timestamp TIMESTAMP,
+--   user_agent STRING,
+--   ip_address STRING,
+--   raw_payload STRING,
+--   load_audit STRUCT<file_name:STRING, loaded_at:TIMESTAMP>
+-- );
+
+-- Sample ingest/query
+-- SELECT source_event_id, hcp_id, event_type, TO_TIMESTAMP(timestamp) AS event_ts FROM stg_adobe_portals WHERE event_type IS NOT NULL;
