@@ -2,3 +2,7 @@
 .myenv/
 .idea/
 myenv/
+handmade-haven-mern/node_modules/
+Weather_App/node_modules/
+Weather_App/venv/
+handmade-haven-mern/client/node_modules
